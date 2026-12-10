@@ -1,0 +1,6 @@
+{
+  "Name": "DailyReportConsolidator",
+  "ProjectType": "Process",
+  "Description": "DailyReportConsolidator",
+  "MainFile": "Main.xaml"
+}

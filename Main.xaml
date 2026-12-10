@@ -1,0 +1,232 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Main" VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:this="clr-namespace:" xmlns:ue="clr-namespace:UiPath.Excel;assembly=UiPath.Excel.Activities" xmlns:ueab="clr-namespace:UiPath.Excel.Activities.Business;assembly=UiPath.Excel.Activities" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" this:Main.in_WorkbookPath="C:\Users\mmahg\Downloads\rpa-uipath\UiPath_DailyReports_Practice.xlsx">
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities.Business</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <x:Members>
+    <x:Property Name="in_WorkbookPath" Type="InArgument(x:String)" />
+  </x:Members>
+  <Sequence DisplayName="Daily Report Consolidation" sap:VirtualizedContainerService.HintSize="1281,4510" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd:DataTable" Default="[New System.Data.DataTable()]" Name="dt_All" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_Sheet" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_Summary" />
+      <Variable x:TypeArguments="x:Int32" Default="0" Name="processedSheets" />
+      <Variable x:TypeArguments="x:Int32" Default="0" Name="consolidatedRows" />
+      <Variable x:TypeArguments="x:String" Default="[&quot;&quot;]" Name="highestAgent" />
+      <Variable x:TypeArguments="x:Int32" Default="0" Name="highestTotalHandled" />
+      <Variable x:TypeArguments="ue:ISheetRef" Name="consolidatedSheetRef" />
+      <Variable x:TypeArguments="ue:ISheetRef" Name="summarySheetRef" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ueab:ExcelProcessScopeX DisplayAlerts="{x:Null}" ExistingProcessAction="{x:Null}" FileConflictResolution="{x:Null}" LaunchMethod="{x:Null}" LaunchTimeout="{x:Null}" MacroSettings="{x:Null}" ProcessMode="{x:Null}" ShowExcelWindow="{x:Null}" DisplayName="Manage Excel Process" sap:VirtualizedContainerService.HintSize="560,4487" sap2010:WorkflowViewState.IdRef="ExcelProcessScopeX_1">
+      <ueab:ExcelProcessScopeX.Body>
+        <ActivityAction x:TypeArguments="ui:IExcelProcess">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="ui:IExcelProcess" Name="ExcelProcessScopeTag" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Excel Process Body" sap:VirtualizedContainerService.HintSize="558,4417" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ueab:ExcelApplicationCard CreateNewFile="False" DisplayName="Use Daily Reports Workbook" sap:VirtualizedContainerService.HintSize="524,4357" sap2010:WorkflowViewState.IdRef="ExcelApplicationCard_1" ResizeWindow="None" WorkbookPath="C:\Users\mmahg\Downloads\rpa-uipath\UiPath_DailyReports_Practice.xlsx">
+              <ueab:ExcelApplicationCard.Body>
+                <ActivityAction x:TypeArguments="ue:IWorkbookQuickHandle">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="ue:IWorkbookQuickHandle" Name="Excel" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Workbook Operations" sap:VirtualizedContainerService.HintSize="522,4137" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <ui:InvokeCode ContinueOnError="{x:Null}" Code="dt_All = New System.Data.DataTable()&#xA;dt_All.Columns.Add(&quot;Date&quot;, GetType(DateTime))&#xA;dt_All.Columns.Add(&quot;Agent&quot;, GetType(String))&#xA;dt_All.Columns.Add(&quot;TicketsHandled&quot;, GetType(Integer))&#xA;dt_All.Columns.Add(&quot;TicketsResolved&quot;, GetType(Integer))&#xA;dt_All.Columns.Add(&quot;AvgResponseMinutes&quot;, GetType(Double))" DisplayName="Initialize Consolidated Table" sap:VirtualizedContainerService.HintSize="488,403" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
+                      <ui:InvokeCode.Arguments>
+                        <InOutArgument x:TypeArguments="sd:DataTable" x:Key="dt_All">[dt_All]</InOutArgument>
+                      </ui:InvokeCode.Arguments>
+                    </ui:InvokeCode>
+                    <ueab:ForEachSheetX DisplayName="Read Every Source Sheet" sap:VirtualizedContainerService.HintSize="488,1020" sap2010:WorkflowViewState.IdRef="ForEachSheetX_1" Workbook="[Excel]">
+                      <ueab:ForEachSheetX.Body>
+                        <ActivityAction x:TypeArguments="ue:WorksheetQuickHandle, x:Int32">
+                          <ActivityAction.Argument1>
+                            <DelegateInArgument x:TypeArguments="ue:WorksheetQuickHandle" Name="CurrentSheet" />
+                          </ActivityAction.Argument1>
+                          <ActivityAction.Argument2>
+                            <DelegateInArgument x:TypeArguments="x:Int32" Name="CurrentIndex" />
+                          </ActivityAction.Argument2>
+                          <Sequence DisplayName="Read Source Sheet" sap:VirtualizedContainerService.HintSize="486,838" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <If Condition="[Not CurrentSheet.Name.Equals(&quot;Consolidated&quot;, StringComparison.OrdinalIgnoreCase) AndAlso Not CurrentSheet.Name.Equals(&quot;Summary&quot;, StringComparison.OrdinalIgnoreCase)]" DisplayName="Process First Three Input Sheets" sap:VirtualizedContainerService.HintSize="452,778" sap2010:WorkflowViewState.IdRef="If_1">
+                              <If.Then>
+                                <Sequence DisplayName="Read and Merge Sheet" sap:VirtualizedContainerService.HintSize="450,624" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                  <ueab:ReadRangeX DisplayName="Read Sheet Data Rows" sap:VirtualizedContainerService.HintSize="416,170" sap2010:WorkflowViewState.IdRef="ReadRangeX_1" Range="[CurrentSheet]" SaveTo="[dt_Sheet]" VisibleOnly="False" />
+                                  <ui:InvokeCode ContinueOnError="{x:Null}" Code="If dt_Sheet IsNot Nothing Then&#xA;    For Each sourceRow As System.Data.DataRow In dt_Sheet.Rows&#xA;        Dim targetRow As System.Data.DataRow = dt_All.NewRow()&#xA;        If sourceRow.IsNull(&quot;Date&quot;) Then&#xA;            targetRow(&quot;Date&quot;) = System.DBNull.Value&#xA;        Else&#xA;            targetRow(&quot;Date&quot;) = Convert.ToDateTime(sourceRow(&quot;Date&quot;))&#xA;        End If&#xA;        If sourceRow.IsNull(&quot;Agent&quot;) Then&#xA;            targetRow(&quot;Agent&quot;) = System.DBNull.Value&#xA;        Else&#xA;            targetRow(&quot;Agent&quot;) = sourceRow(&quot;Agent&quot;).ToString().Trim()&#xA;        End If&#xA;        If sourceRow.IsNull(&quot;TicketsHandled&quot;) Then&#xA;            targetRow(&quot;TicketsHandled&quot;) = System.DBNull.Value&#xA;        Else&#xA;            targetRow(&quot;TicketsHandled&quot;) = Convert.ToInt32(sourceRow(&quot;TicketsHandled&quot;))&#xA;        End If&#xA;        If sourceRow.IsNull(&quot;TicketsResolved&quot;) Then&#xA;            targetRow(&quot;TicketsResolved&quot;) = System.DBNull.Value&#xA;        Else&#xA;            targetRow(&quot;TicketsResolved&quot;) = Convert.ToInt32(sourceRow(&quot;TicketsResolved&quot;))&#xA;        End If&#xA;        If sourceRow.IsNull(&quot;AvgResponseMinutes&quot;) Then&#xA;            targetRow(&quot;AvgResponseMinutes&quot;) = System.DBNull.Value&#xA;        Else&#xA;            targetRow(&quot;AvgResponseMinutes&quot;) = Convert.ToDouble(sourceRow(&quot;AvgResponseMinutes&quot;))&#xA;        End If&#xA;        dt_All.Rows.Add(targetRow)&#xA;    Next&#xA;    processedSheets = processedSheets + 1&#xA;    consolidatedRows = consolidatedRows + dt_Sheet.Rows.Count&#xA;End If" DisplayName="Merge Sheet Rows" sap:VirtualizedContainerService.HintSize="416,394" sap2010:WorkflowViewState.IdRef="InvokeCode_2">
+                                    <ui:InvokeCode.Arguments>
+                                      <InArgument x:TypeArguments="sd:DataTable" x:Key="dt_Sheet">[dt_Sheet]</InArgument>
+                                      <InOutArgument x:TypeArguments="sd:DataTable" x:Key="dt_All">[dt_All]</InOutArgument>
+                                      <InOutArgument x:TypeArguments="x:Int32" x:Key="processedSheets">[processedSheets]</InOutArgument>
+                                      <InOutArgument x:TypeArguments="x:Int32" x:Key="consolidatedRows">[consolidatedRows]</InOutArgument>
+                                    </ui:InvokeCode.Arguments>
+                                  </ui:InvokeCode>
+                                </Sequence>
+                              </If.Then>
+                            </If>
+                          </Sequence>
+                        </ActivityAction>
+                      </ueab:ForEachSheetX.Body>
+                    </ueab:ForEachSheetX>
+                    <TryCatch DisplayName="Prepare Consolidated Sheet" sap:VirtualizedContainerService.HintSize="488,618" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+                      <TryCatch.Try>
+                        <Sequence DisplayName="Create Consolidated Sheet" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <ueab:InsertSheetX DisplayName="Create Consolidated Sheet" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="InsertSheetX_1" Name="[&quot;Consolidated&quot;]" ReferenceNewSheetAs="[consolidatedSheetRef]" Workbook="[Excel]" />
+                        </Sequence>
+                      </TryCatch.Try>
+                      <TryCatch.Catches>
+                        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+                          <ActivityAction x:TypeArguments="s:Exception">
+                            <ActivityAction.Argument>
+                              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                            </ActivityAction.Argument>
+                            <Sequence DisplayName="Consolidated Sheet Already Exists" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <ui:LogMessage DisplayName="Reuse Existing Consolidated Sheet" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Consolidated sheet already exists; clearing it before writing.&quot;]" />
+                            </Sequence>
+                          </ActivityAction>
+                        </Catch>
+                      </TryCatch.Catches>
+                    </TryCatch>
+                    <ueab:ClearRangeX DisplayName="Clear Consolidated Sheet" HasHeaders="False" sap:VirtualizedContainerService.HintSize="488,170" sap2010:WorkflowViewState.IdRef="ClearRangeX_1" TargetRange="[Excel.Sheet(&quot;Consolidated&quot;)]" />
+                    <ueab:WriteRangeX Destination="[Excel.Sheet(&quot;Consolidated&quot;)]" DisplayName="Write Consolidated Data" sap:VirtualizedContainerService.HintSize="488,222" sap2010:WorkflowViewState.IdRef="WriteRangeX_1" IgnoreEmptySource="False" Source="[dt_All]" />
+                    <TryCatch DisplayName="Prepare Summary Sheet" sap:VirtualizedContainerService.HintSize="488,683" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+                      <TryCatch.Try>
+                        <Sequence DisplayName="Create Summary Sheet" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <ueab:InsertSheetX DisplayName="Create Summary Sheet" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="InsertSheetX_2" Name="[&quot;Summary&quot;]" ReferenceNewSheetAs="[summarySheetRef]" Workbook="[Excel]" />
+                        </Sequence>
+                      </TryCatch.Try>
+                      <TryCatch.Catches>
+                        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_2">
+                          <ActivityAction x:TypeArguments="s:Exception">
+                            <ActivityAction.Argument>
+                              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                            </ActivityAction.Argument>
+                            <Sequence DisplayName="Summary Sheet Already Exists" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <ui:LogMessage DisplayName="Reuse Existing Summary Sheet" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Summary sheet already exists; clearing it before writing.&quot;]" />
+                            </Sequence>
+                          </ActivityAction>
+                        </Catch>
+                      </TryCatch.Catches>
+                    </TryCatch>
+                    <ui:InvokeCode ContinueOnError="{x:Null}" Code="Dim summary As New System.Data.DataTable()&#xA;summary.Columns.Add(&quot;Agent&quot;, GetType(String))&#xA;summary.Columns.Add(&quot;TotalHandled&quot;, GetType(Integer))&#xA;summary.Columns.Add(&quot;TotalResolved&quot;, GetType(Integer))&#xA;summary.Columns.Add(&quot;ResolutionRate&quot;, GetType(Double))&#xA;Dim highest As String = &quot;&quot;&#xA;Dim highestHandled As Integer = 0&#xA;For Each agentGroup In dt_All.AsEnumerable().GroupBy(Function(r) If(r.IsNull(&quot;Agent&quot;), &quot;&quot;, r(&quot;Agent&quot;).ToString().Trim().ToUpperInvariant()))&#xA;    Dim totalHandled As Integer = 0&#xA;    Dim totalResolved As Integer = 0&#xA;    For Each row As System.Data.DataRow In agentGroup&#xA;        Dim handledValue As Double = 0&#xA;        Dim resolvedValue As Double = 0&#xA;        Double.TryParse(If(row.IsNull(&quot;TicketsHandled&quot;), &quot;&quot;, row(&quot;TicketsHandled&quot;).ToString()), System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, handledValue)&#xA;        Double.TryParse(If(row.IsNull(&quot;TicketsResolved&quot;), &quot;&quot;, row(&quot;TicketsResolved&quot;).ToString()), System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, resolvedValue)&#xA;        totalHandled = totalHandled + CInt(Math.Round(handledValue, 0))&#xA;        totalResolved = totalResolved + CInt(Math.Round(resolvedValue, 0))&#xA;    Next&#xA;    Dim agentName As String = If(agentGroup.First().IsNull(&quot;Agent&quot;), &quot;&quot;, agentGroup.First()(&quot;Agent&quot;).ToString().Trim())&#xA;    Dim resolutionRate As Double = 0&#xA;    If totalHandled &gt; 0 Then&#xA;        resolutionRate = Math.Round(CDbl(totalResolved) / CDbl(totalHandled), 2, MidpointRounding.AwayFromZero)&#xA;    End If&#xA;    summary.Rows.Add(agentName, totalHandled, totalResolved, resolutionRate)&#xA;    If totalHandled &gt; highestHandled Then&#xA;        highestHandled = totalHandled&#xA;        highest = agentName&#xA;    End If&#xA;Next&#xA;Dim orderedRows = summary.AsEnumerable().OrderByDescending(Function(r) Convert.ToInt32(r(&quot;TotalHandled&quot;))).ToList()&#xA;If orderedRows.Count &gt; 0 Then&#xA;    dt_Summary = orderedRows.CopyToDataTable()&#xA;Else&#xA;    dt_Summary = summary.Clone()&#xA;End If&#xA;highestAgent = highest&#xA;highestTotalHandled = highestHandled" DisplayName="Build Agent Summary" sap:VirtualizedContainerService.HintSize="488,403" sap2010:WorkflowViewState.IdRef="InvokeCode_3">
+                      <ui:InvokeCode.Arguments>
+                        <InArgument x:TypeArguments="sd:DataTable" x:Key="dt_All">[dt_All]</InArgument>
+                        <OutArgument x:TypeArguments="sd:DataTable" x:Key="dt_Summary">[dt_Summary]</OutArgument>
+                        <OutArgument x:TypeArguments="x:String" x:Key="highestAgent">[highestAgent]</OutArgument>
+                        <OutArgument x:TypeArguments="x:Int32" x:Key="highestTotalHandled">[highestTotalHandled]</OutArgument>
+                      </ui:InvokeCode.Arguments>
+                    </ui:InvokeCode>
+                    <ueab:ClearRangeX DisplayName="Clear Summary Sheet" HasHeaders="False" sap:VirtualizedContainerService.HintSize="488,170" sap2010:WorkflowViewState.IdRef="ClearRangeX_2" TargetRange="[Excel.Sheet(&quot;Summary&quot;)]" />
+                    <ueab:WriteRangeX Destination="[Excel.Sheet(&quot;Summary&quot;)]" DisplayName="Write Agent Summary" sap:VirtualizedContainerService.HintSize="488,222" sap2010:WorkflowViewState.IdRef="WriteRangeX_2" IgnoreEmptySource="False" Source="[dt_Summary]" />
+                    <ui:LogMessage DisplayName="Report Consolidation Result" sap:VirtualizedContainerService.HintSize="488,166" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[$&quot;Processed {processedSheets} sheets, consolidated {consolidatedRows} rows, and highest TotalHandled agent was {highestAgent} ({highestTotalHandled}).&quot;]" />
+                  </Sequence>
+                </ActivityAction>
+              </ueab:ExcelApplicationCard.Body>
+            </ueab:ExcelApplicationCard>
+          </Sequence>
+        </ActivityAction>
+      </ueab:ExcelProcessScopeX.Body>
+    </ueab:ExcelProcessScopeX>
+  </Sequence>
+</Activity>
